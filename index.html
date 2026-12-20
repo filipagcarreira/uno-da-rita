@@ -1,0 +1,1476 @@
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: repeating-linear-gradient(
+        to bottom,
+        #921b2b 0px, #921b2b 3px,
+        #ad2431 3px, #ad2431 6px,
+        #d13a3d 6px, #d13a3d 9px,
+        #ed6255 9px, #ed6255 12px,
+        #f0c64c 12px, #f0c64c 15px,
+        #f8dc83 15px, #f8dc83 18px,
+        #dba52f 18px, #dba52f 21px,
+        #245b91 21px, #245b91 24px,
+        #347eae 24px, #347eae 27px,
+        #59a9c7 27px, #59a9c7 30px,
+        #1f7046 30px, #1f7046 33px,
+        #39945b 33px, #39945b 36px,
+        #78b879 36px, #78b879 39px,
+        #b32a35 39px, #b32a35 42px,
+        #e34a45 42px, #e34a45 45px,
+        #e8b93d 45px, #e8b93d 48px,
+        #367fa9 48px, #367fa9 51px,
+        #378653 51px, #378653 54px
+    );
+    color: white;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 35px 20px;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.card {
+    width: 230px;
+    height: 340px;
+    background: #101010;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-5deg);
+    box-shadow: 8px 12px 25px #0006;
+    border: 3px solid white;
+    position: relative;
+}
+
+.corner {
+    position: absolute;
+    font-size: 30px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.top { top: 12px; left: 17px; }
+
+.bottom {
+    bottom: 12px;
+    right: 17px;
+    transform: rotate(180deg);
+}
+
+.logo {
+    background: #ed3038;
+    border: 5px solid white;
+    border-radius: 50%;
+    width: 195px;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    box-shadow: 3px 4px 0 #e4b83e;
+}
+
+.logo h1 {
+    font-size: 35px;
+    font-style: italic;
+    text-shadow: 2px 3px #222;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 220px;
+}
+
+button {
+    border: 2px solid white;
+    border-radius: 40px;
+    padding: 14px;
+    background: #151515;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #e4b83e;
+    color: #151515;
+    transform: scale(1.04);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.page h2 {
+    font-size: 36px;
+    font-style: italic;
+    text-shadow: 3px 3px #222;
+    margin: 5px;
+}
+
+.subtitle {
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.rules {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.rule {
+    background: #151515ed;
+    border: 1px solid #ffffffaa;
+    border-radius: 17px;
+    padding: 17px;
+    box-shadow: 4px 5px 12px #0004;
+    width: 100%;
+}
+
+.rule h3 {
+    margin: 0 0 9px;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.rule p {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.red { color: #ff6868; }
+.yellow { color: #f0c64c; }
+.blue { color: #70bce9; }
+.green { color: #83ce8b; }
+
+.uno-box {
+    width: 100%;
+    background: #ed3038;
+    border: 3px solid white;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    transform: rotate(-1deg);
+    box-shadow: 5px 7px 15px #0005;
+}
+
+.uno-box h3 {
+    font-size: 27px;
+    margin: 0 0 8px;
+    font-style: italic;
+}
+
+.uno-box p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.back { margin-top: 5px; width: 220px; }
+
+.panel {
+    background: #151515ed;
+    border: 1px solid #ffffffaa;
+    border-radius: 20px;
+    padding: 22px;
+    width: 100%;
+    text-align: center;
+}
+
+.panel p { line-height: 1.5; }
+
+input, select {
+    background: #222;
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 12px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    width: 100%;
+    margin: 7px 0;
+}
+
+.player-setup {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 12px 0;
+    min-height: 145px;
+}
+
+.playing-card {
+    width: 85px;
+    height: 125px;
+    object-fit: contain;
+    border: 2px solid white;
+    border-radius: 9px;
+    background: #111;
+}
+
+.card-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    width: 85px;
+    height: 125px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.card-button:hover {
+    background: transparent;
+    transform: translateY(-7px);
+}
+
+.card-button img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: contain;
+    border-radius: 9px;
+    pointer-events: none;
+}
+
+.card-button.dragging { opacity: .35; }
+
+.drag-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    width: 85px;
+    height: 125px;
+    object-fit: contain;
+    border-radius: 9px;
+    transform: rotate(-5deg) scale(1.08);
+    box-shadow: 5px 8px 18px #0009;
+}
+
+.table-card {
+    width: 125px;
+    height: 185px;
+    object-fit: contain;
+    background: #111;
+    border: 2px solid white;
+    border-radius: 12px;
+}
+
+.hand-count {
+    color: #f0c64c;
+    font-style: italic;
+}
+
+.small-note {
+    font-size: 12px;
+    color: #ddd;
+    line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.action-buttons button { flex: 1 1 180px; }
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.color-choice {
+    width: 55px;
+    height: 55px;
+    border: 3px solid white;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.color-choice.red-choice { background: #e52d38; }
+.color-choice.blue-choice { background: #2469ba; }
+.color-choice.green-choice { background: #268d4d; }
+.color-choice.yellow-choice { background: #edc52c; }
+
+.color-choice:hover { transform: scale(1.15); }
+
+#table { position: relative; }
+
+#table .panel { transition: outline .15s; }
+
+#table.drag-over .panel {
+    outline: 2px dashed #f0c64c;
+    outline-offset: -7px;
+}
+
+#dragMessage {
+    display: none;
+    background: #151515;
+    border: 2px solid #f0c64c;
+    border-radius: 30px;
+    padding: 12px 24px;
+    color: #f0c64c;
+    font-style: italic;
+    text-align: center;
+    font-size: 18px;
+}
+
+#dragMessage.visible { display: block; }
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #151515;
+    border: 2px solid #ed3038;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-style: italic;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s;
+    z-index: 10000;
+    text-align: center;
+    max-width: 90%;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 500px) {
+    .rules { grid-template-columns: 1fr; }
+    .page h2 { font-size: 30px; }
+
+    .playing-card {
+        width: 68px;
+        height: 102px;
+    }
+
+    .card-button {
+        width: 68px;
+        height: 102px;
+    }
+
+    .card-button img { height: 102px; }
+
+    .drag-ghost {
+        width: 68px;
+        height: 102px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- ENTRADA -->
+
+<section class="page active" id="home">
+
+    <div class="card">
+        <span class="corner top">R</span>
+        <div class="logo"><h1>UNO</h1></div>
+        <span class="corner bottom">R</span>
+    </div>
+
+    <div class="buttons">
+        <button onclick="showPage('instructions')">INSTRUÇÕES</button>
+        <button onclick="showPage('game')">JOGAR</button>
+        <button onclick="showPage('create')">CRIAR SALA</button>
+    </div>
+
+</section>
+
+<!-- INSTRUÇÕES -->
+
+<section class="page" id="instructions">
+
+    <p class="subtitle">CARTAS · GUIA DO JOGO</p>
+    <h2>COMO JOGAR?</h2>
+
+    <div class="rules">
+
+        <div class="rule">
+            <h3 class="red">01 · Objetivo</h3>
+            <p>O objetivo é ser o primeiro jogador a ficar sem cartas na mão.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="yellow">02 · Jogar</h3>
+            <p>Na tua vez, coloca uma carta que tenha a mesma cor, número ou símbolo da carta que está na mesa. Também podes jogar várias cartas iguais na mesma jogada.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="blue">03 · Comprar cartas</h3>
+            <p>Se não tiveres uma carta válida, compra cartas até teres uma que possas jogar. Quando tiveres uma, tens de a jogar.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="green">04 · +2</h3>
+            <p>O próximo jogador compra duas cartas e perde a vez. Podes acumular vários +2.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="red">05 · Inverter</h3>
+            <p>Inverte o sentido em que os jogadores estão a jogar.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="yellow">06 · Bloqueio</h3>
+            <p>O próximo jogador perde a sua vez. Podes jogar vários bloqueios iguais na mesma jogada.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="blue">07 · Joker</h3>
+            <p>Podes escolher a cor que deverá ser jogada a seguir.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="green">08 · Joker +4</h3>
+            <p>Escolhes a cor e o jogador seguinte compra quatro cartas. Podes acumular vários +4.</p>
+        </div>
+
+        <div class="rule">
+            <h3 class="yellow">09 · Baralho vazio</h3>
+            <p>Quando o baralho acaba, as cartas da pilha de descarte são baralhadas novamente, mantendo a carta que está no topo da mesa.</p>
+        </div>
+
+    </div>
+
+    <div class="uno-box">
+        <h3>UNO!</h3>
+        <p>Quando ficares apenas com uma carta, tens de carregar no botão UNO!</p>
+    </div>
+
+    <button class="back" onclick="showPage('home')">VOLTAR AO INÍCIO</button>
+
+</section>
+
+<!-- ESCOLHER MODO -->
+
+<section class="page" id="game">
+
+    <p class="subtitle">CARTAS</p>
+    <h2>VAMOS JOGAR!</h2>
+
+    <div class="panel">
+        <h3 class="yellow">Escolhe o teu modo</h3>
+        <p>Como queres jogar hoje?</p>
+
+        <div class="buttons" style="margin:auto">
+            <button onclick="showPage('local')">JOGO LOCAL</button>
+            <button onclick="showPage('online')">JOGO ONLINE</button>
+        </div>
+    </div>
+
+    <button class="back" onclick="showPage('home')">VOLTAR AO INÍCIO</button>
+
+</section>
+
+<!-- MODO LOCAL -->
+
+<section class="page" id="local">
+
+    <p class="subtitle">CARTAS · MODO LOCAL</p>
+    <h2>NOVA PARTIDA</h2>
+
+    <div class="panel">
+        <h3 class="yellow">Quantos jogadores?</h3>
+
+        <select id="playerCount" onchange="updatePlayerInputs()">
+            <option value="2">2 jogadores</option>
+            <option value="3">3 jogadores</option>
+            <option value="4" selected>4 jogadores</option>
+            <option value="5">5 jogadores</option>
+            <option value="6">6 jogadores</option>
+        </select>
+
+        <h3 class="yellow">Quem vai jogar?</h3>
+        <div class="player-setup" id="playerInputs"></div>
+
+        <button onclick="startLocalGame()">DISTRIBUIR CARTAS</button>
+    </div>
+
+    <button class="back" onclick="showPage('game')">VOLTAR</button>
+
+</section>
+
+<!-- PASSAR COMPUTADOR -->
+
+<section class="page" id="handoff">
+
+    <p class="subtitle">CARTAS · MODO LOCAL</p>
+    <h2>PASSA O COMPUTADOR!</h2>
+
+    <div class="panel">
+        <h3 class="yellow" id="handoffName"></h3>
+        <p>Entrega o computador ao próximo jogador.</p>
+        <p class="small-note">Não espreites as cartas dos outros jogadores!</p>
+        <button onclick="revealHand()">CONTINUAR</button>
+    </div>
+
+</section>
+
+<!-- MESA -->
+
+<section class="page" id="table">
+
+    <p class="subtitle">CARTAS · MODO LOCAL</p>
+    <h2>MESA DE JOGO</h2>
+
+    <div id="dragMessage">Larga a carta em qualquer zona da mesa!</div>
+
+    <div class="panel">
+        <h3 class="yellow" id="turnTitle"></h3>
+        <p id="turnDescription"></p>
+        <p class="hand-count" id="cardCount"></p>
+    </div>
+
+    <div class="panel" id="playArea">
+        <h3 class="red">CARTA NA MESA</h3>
+        <img id="topCard" class="table-card" alt="Carta na mesa">
+        <p id="currentColor"></p>
+        <p class="small-note" id="stackInfo"></p>
+    </div>
+
+    <div class="panel">
+        <h3 class="red">AS TUAS CARTAS</h3>
+        <div class="hand" id="playerHand"></div>
+        <p class="small-note" id="handMessage"></p>
+    </div>
+
+    <div class="panel" id="colorPanel" style="display:none">
+        <h3 class="yellow">ESCOLHE UMA COR</h3>
+        <div class="color-options">
+            <button class="color-choice red-choice" onclick="chooseColor('red')" aria-label="Vermelho"></button>
+            <button class="color-choice blue-choice" onclick="chooseColor('blue')" aria-label="Azul"></button>
+            <button class="color-choice green-choice" onclick="chooseColor('green')" aria-label="Verde"></button>
+            <button class="color-choice yellow-choice" onclick="chooseColor('yellow')" aria-label="Amarelo"></button>
+        </div>
+    </div>
+
+    <div class="action-buttons" id="gameActions">
+        <button id="drawButton" onclick="drawCard()">COMPRAR CARTA</button>
+        <button id="unoButton" onclick="sayUno()" style="background:#ed3038">UNO!</button>
+    </div>
+
+    <button class="back" onclick="confirmExit()">SAIR DA PARTIDA</button>
+
+</section>
+
+<!-- VITÓRIA -->
+
+<section class="page" id="winner">
+
+    <p class="subtitle">CARTAS · FIM DA PARTIDA</p>
+    <h2>TEMOS UM VENCEDOR!</h2>
+
+    <div class="uno-box">
+        <h3 id="winnerName">PARABÉNS!</h3>
+        <p>Conseguiste ficar sem cartas!</p>
+    </div>
+
+    <button onclick="newGame()">NOVA PARTIDA</button>
+    <button class="back" onclick="showPage('home')">VOLTAR AO INÍCIO</button>
+
+</section>
+
+<!-- ONLINE -->
+
+<section class="page" id="online">
+
+    <p class="subtitle">CARTAS · ONLINE</p>
+    <h2>JOGAR ONLINE</h2>
+
+    <div class="panel">
+        <h3 class="blue">Em preparação!</h3>
+        <p>O modo online permitirá criar salas e jogar com amigos em dispositivos diferentes.</p>
+        <p class="small-note">Esta funcionalidade ainda não está ativa.</p>
+    </div>
+
+    <button class="back" onclick="showPage('game')">VOLTAR</button>
+
+</section>
+
+<!-- CRIAR SALA -->
+
+<section class="page" id="create">
+
+    <p class="subtitle">CARTAS</p>
+    <h2>CRIAR SALA</h2>
+
+    <div class="panel">
+        <h3 class="red">Prepara a partida!</h3>
+        <p>A criação de salas online ficará disponível quando terminarmos a ligação ao servidor.</p>
+        <button onclick="showPage('online')">VER MODO ONLINE</button>
+    </div>
+
+    <button class="back" onclick="showPage('home')">VOLTAR AO INÍCIO</button>
+
+</section>
+
+</main>
+
+<div id="toast" role="status">Tenta outra!</div>
+
+<script>
+
+/* NAVEGAÇÃO */
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+/* JOGADORES */
+
+let players = [];
+let currentPlayer = 0;
+let deck = [];
+let discard = [];
+
+let direction = 1;
+let currentColor = '';
+let pendingType = null;
+let pendingAmount = 0;
+
+let awaitingUno = false;
+let pendingAdvance = null;
+let choosingColor = false;
+let chosenColor = '';
+
+let toastTimer;
+let dragState = null;
+
+/* CORES E CARTAS */
+
+const colors = ['red', 'blue', 'green', 'yellow'];
+
+const colorNames = {
+    red: 'Vermelho',
+    blue: 'Azul',
+    green: 'Verde',
+    yellow: 'Amarelo'
+};
+
+const colorSequence = [
+    0, 5, 5, 1, 1, 6, 6, 2, 2,
+    7, 7, 3, 3, 8, 8, 4, 4, 9, 9,
+    'plus2', 'plus2',
+    'skip', 'skip',
+    'reverse', 'reverse'
+];
+
+function getCard(id) {
+
+    if (id >= 101 && id <= 104) {
+        return {
+            id,
+            color: 'wild',
+            value: 'plus4',
+            type: 'plus4'
+        };
+    }
+
+    if (id >= 105 && id <= 108) {
+        return {
+            id,
+            color: 'wild',
+            value: 'wild',
+            type: 'wild'
+        };
+    }
+
+    const colorIndex = Math.floor((id - 1) / 25);
+    const position = (id - 1) % 25;
+
+    const value = colorSequence[position];
+
+    let type = 'number';
+
+    if (value === 'plus2') type = 'plus2';
+    if (value === 'skip') type = 'skip';
+    if (value === 'reverse') type = 'reverse';
+
+    return {
+        id,
+        color: colors[colorIndex],
+        value,
+        type
+    };
+}
+
+function cardImage(id) {
+    return 'cartas/' + id + '.png';
+}
+
+/* CONFIGURAR JOGADORES */
+
+function updatePlayerInputs() {
+
+    const count = Number(document.getElementById('playerCount').value);
+    const container = document.getElementById('playerInputs');
+
+    container.innerHTML = '';
+
+    for (let i = 0; i < count; i++) {
+
+        const input = document.createElement('input');
+
+        input.type = 'text';
+        input.id = 'player' + i;
+        input.placeholder = 'Nome do jogador ' + (i + 1);
+        input.maxLength = 18;
+        input.value = 'Jogador ' + (i + 1);
+
+        container.appendChild(input);
+    }
+}
+
+/* BARALHO */
+
+function shuffleCards(cards) {
+
+    for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+
+    return cards;
+}
+
+function createDeck() {
+
+    deck = [];
+
+    for (let i = 1; i <= 108; i++) {
+        deck.push(i);
+    }
+
+    shuffleCards(deck);
+    discard = [];
+}
+
+function recycleDiscardPile() {
+
+    if (discard.length <= 1) return false;
+
+    const topCard = discard.pop();
+
+    deck = discard;
+    discard = [];
+
+    shuffleCards(deck);
+
+    discard.push(topCard);
+
+    return true;
+}
+
+function drawFromDeck() {
+
+    if (deck.length === 0) {
+
+        if (!recycleDiscardPile()) return null;
+    }
+
+    return deck.pop();
+}
+
+/* COMEÇAR PARTIDA */
+
+function startLocalGame() {
+
+    const count = Number(document.getElementById('playerCount').value);
+
+    players = [];
+
+    for (let i = 0; i < count; i++) {
+
+        const name = document.getElementById('player' + i).value.trim();
+
+        players.push({
+            name: name || 'Jogador ' + (i + 1),
+            hand: []
+        });
+    }
+
+    createDeck();
+
+    for (let i = 0; i < 7; i++) {
+        players.forEach(player => {
+            player.hand.push(drawFromDeck());
+        });
+    }
+
+    let firstCard;
+
+    do {
+        firstCard = drawFromDeck();
+    } while (getCard(firstCard).type !== 'number');
+
+    discard.push(firstCard);
+
+    currentColor = getCard(firstCard).color;
+    currentPlayer = 0;
+    direction = 1;
+
+    pendingType = null;
+    pendingAmount = 0;
+    awaitingUno = false;
+    pendingAdvance = null;
+    choosingColor = false;
+    chosenColor = '';
+
+    showHandoff();
+}
+
+/* PASSAR COMPUTADOR */
+
+function showHandoff() {
+
+    document.getElementById('handoffName').textContent =
+        'É a vez de ' + players[currentPlayer].name + '!';
+
+    showPage('handoff');
+}
+
+function revealHand() {
+    renderTable();
+    showPage('table');
+}
+
+/* CARTA NO TOPO */
+
+function topCardId() {
+    return discard[discard.length - 1];
+}
+
+/* GRUPO DE CARTAS IGUAIS */
+
+function getCardGroupKey(card) {
+
+    if (card.type === 'number') {
+        return 'number_' + card.value;
+    }
+
+    return card.type;
+}
+
+/* VALIDAR JOGADAS */
+
+function canPlay(cardId) {
+
+    const card = getCard(cardId);
+    const top = getCard(topCardId());
+
+    if (awaitingUno || choosingColor) return false;
+
+    if (pendingType) {
+        return card.type === pendingType;
+    }
+
+    if (card.color === 'wild') return true;
+
+    return (
+        card.color === currentColor ||
+        card.value === top.value
+    );
+}
+
+/* MENSAGENS */
+
+function showToast(message = 'Tenta outra!') {
+
+    const toast = document.getElementById('toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 1800);
+}
+
+/* MOSTRAR MESA */
+
+function renderTable() {
+
+    const player = players[currentPlayer];
+
+    const hasPlayableCard =
+        player.hand.some(cardId => canPlay(cardId));
+
+    document.getElementById('turnTitle').textContent =
+        'Vez de ' + player.name;
+
+    document.getElementById('turnDescription').textContent =
+        'Tens uma carta válida? Então joga-a!';
+
+    document.getElementById('cardCount').textContent =
+        player.hand.length + ' cartas na mão';
+
+    document.getElementById('topCard').src =
+        cardImage(topCardId());
+
+    document.getElementById('currentColor').textContent =
+        'Cor atual: ' + (colorNames[currentColor] || 'Escolher cor');
+
+    document.getElementById('stackInfo').textContent =
+        pendingType
+        ? 'Acumulação: ' + pendingAmount + ' cartas para comprar!'
+        : '';
+
+    const hand = document.getElementById('playerHand');
+
+    hand.innerHTML = '';
+
+    player.hand.forEach(cardId => {
+
+        const button = document.createElement('button');
+
+        button.className = 'card-button';
+        button.type = 'button';
+
+        const img = document.createElement('img');
+
+        img.src = cardImage(cardId);
+        img.alt = 'Carta ' + cardId;
+        img.draggable = false;
+
+        img.onerror = function() {
+            this.alt = 'Imagem não encontrada: ' + cardId;
+        };
+
+        button.appendChild(img);
+
+        button.addEventListener('pointerdown', event => {
+            startDrag(event, cardId, button);
+        });
+
+        hand.appendChild(button);
+    });
+
+    document.getElementById('handMessage').textContent =
+        'Tens uma carta válida? Então joga-a!';
+
+    document.getElementById('drawButton').textContent =
+        pendingType
+        ? 'COMPRAR ' + pendingAmount + ' CARTAS'
+        : 'COMPRAR CARTA';
+
+    document.getElementById('drawButton').disabled =
+        awaitingUno ||
+        choosingColor ||
+        (!pendingType && hasPlayableCard);
+
+    document.getElementById('unoButton').style.display = 'block';
+
+    document.getElementById('colorPanel').style.display =
+        choosingColor ? 'block' : 'none';
+}
+
+/* ARRASTAR CARTAS */
+
+function startDrag(event, cardId, button) {
+
+    if (event.button !== undefined && event.button !== 0) return;
+    if (dragState) return;
+
+    event.preventDefault();
+
+    const ghost = document.createElement('img');
+
+    ghost.src = cardImage(cardId);
+    ghost.className = 'drag-ghost';
+
+    document.body.appendChild(ghost);
+
+    button.classList.add('dragging');
+
+    dragState = {
+        cardId,
+        button,
+        ghost
+    };
+
+    moveGhost(event.clientX, event.clientY);
+
+    document.getElementById('dragMessage').classList.add('visible');
+    document.getElementById('table').classList.add('drag-over');
+
+    document.addEventListener('pointermove', onDragMove);
+    document.addEventListener('pointerup', onDragEnd);
+    document.addEventListener('pointercancel', onDragCancel);
+}
+
+function moveGhost(x, y) {
+
+    if (!dragState) return;
+
+    dragState.ghost.style.left = (x - 42) + 'px';
+    dragState.ghost.style.top = (y - 62) + 'px';
+}
+
+function onDragMove(event) {
+
+    if (!dragState) return;
+
+    moveGhost(event.clientX, event.clientY);
+}
+
+function onDragEnd(event) {
+
+    if (!dragState) return;
+
+    const cardId = dragState.cardId;
+
+    const element = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+    );
+
+    const droppedOnTable =
+        element && element.closest('#table');
+
+    cleanupDrag();
+
+    if (droppedOnTable) {
+        playCard(cardId);
+    } else {
+        renderTable();
+    }
+}
+
+function onDragCancel() {
+
+    if (!dragState) return;
+
+    cleanupDrag();
+    renderTable();
+}
+
+function cleanupDrag() {
+
+    if (!dragState) return;
+
+    dragState.button.classList.remove('dragging');
+    dragState.ghost.remove();
+
+    dragState = null;
+
+    document.removeEventListener('pointermove', onDragMove);
+    document.removeEventListener('pointerup', onDragEnd);
+    document.removeEventListener('pointercancel', onDragCancel);
+
+    document.getElementById('dragMessage').classList.remove('visible');
+    document.getElementById('table').classList.remove('drag-over');
+}
+
+/* JOGAR CARTAS */
+
+function playCard(cardId) {
+
+    if (!canPlay(cardId)) {
+        showToast('Essa carta não é válida!');
+        renderTable();
+        return;
+    }
+
+    const player = players[currentPlayer];
+    const card = getCard(cardId);
+
+    const groupKey = getCardGroupKey(card);
+
+    const cardsToPlay = player.hand.filter(id => {
+        return getCardGroupKey(getCard(id)) === groupKey;
+    });
+
+    cardsToPlay.forEach(id => {
+
+        const index = player.hand.indexOf(id);
+
+        if (index !== -1) {
+            player.hand.splice(index, 1);
+            discard.push(id);
+        }
+    });
+
+    const effect = {
+        type: card.type,
+        count: cardsToPlay.length
+    };
+
+    if (card.type === 'plus2') {
+        pendingType = 'plus2';
+        pendingAmount += cardsToPlay.length * 2;
+    }
+
+    if (card.type === 'plus4') {
+        pendingType = 'plus4';
+        pendingAmount += cardsToPlay.length * 4;
+    }
+
+    if (card.type === 'wild' || card.type === 'plus4') {
+
+        choosingColor = true;
+
+        pendingAdvance = () => {
+            afterCardsPlayed(effect);
+        };
+
+        renderTable();
+        return;
+    }
+
+    currentColor = card.color;
+
+    afterCardsPlayed(effect);
+}
+
+/* DEPOIS DE JOGAR */
+
+function afterCardsPlayed(effect) {
+
+    const player = players[currentPlayer];
+
+    if (player.hand.length === 0) {
+
+        document.getElementById('winnerName').textContent =
+            player.name + ' GANHOU!';
+
+        showPage('winner');
+        return;
+    }
+
+    if (player.hand.length === 1) {
+
+        awaitingUno = true;
+
+        pendingAdvance = () => {
+            applyEffect(effect);
+        };
+
+        renderTable();
+        return;
+    }
+
+    applyEffect(effect);
+}
+
+/* ESCOLHER COR */
+
+function chooseColor(color) {
+
+    if (!choosingColor) return;
+
+    chosenColor = color;
+    currentColor = color;
+
+    choosingColor = false;
+
+    showToast('A cor escolhida foi ' + colorNames[color] + '!');
+
+    if (pendingAdvance) {
+
+        const action = pendingAdvance;
+        pendingAdvance = null;
+
+        action();
+
+    } else {
+
+        renderTable();
+    }
+}
+
+/* BOTÃO UNO */
+
+function sayUno() {
+
+    const player = players[currentPlayer];
+
+    if (player.hand.length > 1) {
+        showToast('Ainda não podes clicar UNO!');
+        return;
+    }
+
+    if (player.hand.length === 1 && !awaitingUno) {
+        showToast('Só podes clicar UNO depois de jogares uma carta!');
+        return;
+    }
+
+    if (!awaitingUno) return;
+
+    awaitingUno = false;
+
+    showToast('UNO!');
+
+    if (pendingAdvance) {
+
+        const action = pendingAdvance;
+        pendingAdvance = null;
+
+        action();
+    }
+}
+
+/* EFEITOS DAS CARTAS */
+
+function applyEffect(effect) {
+
+    if (effect.type === 'plus2' || effect.type === 'plus4') {
+
+        advancePlayer();
+        showHandoff();
+        return;
+    }
+
+    if (effect.type === 'skip') {
+
+        advancePlayer(effect.count + 1);
+        showHandoff();
+        return;
+    }
+
+    if (effect.type === 'reverse') {
+
+        for (let i = 0; i < effect.count; i++) {
+            direction *= -1;
+        }
+
+        if (players.length === 2 && effect.count % 2 !== 0) {
+            advancePlayer(2);
+        } else {
+            advancePlayer();
+        }
+
+        showHandoff();
+        return;
+    }
+
+    advancePlayer();
+    showHandoff();
+}
+
+/* AVANÇAR JOGADOR */
+
+function advancePlayer(steps = 1) {
+
+    currentPlayer =
+        (currentPlayer + direction * steps + players.length * 2)
+        % players.length;
+}
+
+/* COMPRAR CARTAS */
+
+function drawCard() {
+
+    if (awaitingUno || choosingColor) return;
+
+    const player = players[currentPlayer];
+
+    if (pendingType) {
+
+        const amount = pendingAmount;
+
+        for (let i = 0; i < amount; i++) {
+
+            const newCard = drawFromDeck();
+
+            if (newCard !== null) {
+                player.hand.push(newCard);
+            }
+        }
+
+        pendingType = null;
+        pendingAmount = 0;
+
+        advancePlayer();
+        showHandoff();
+        return;
+    }
+
+    const hasPlayableCard =
+        player.hand.some(cardId => canPlay(cardId));
+
+    if (hasPlayableCard) return;
+
+    const newCard = drawFromDeck();
+
+    if (newCard === null) {
+        showToast('Não há cartas disponíveis!');
+        return;
+    }
+
+    player.hand.push(newCard);
+
+    renderTable();
+}
+
+/* SAIR DA PARTIDA */
+
+function confirmExit() {
+
+    if (confirm('Queres mesmo sair da partida?')) {
+
+        if (dragState) cleanupDrag();
+
+        showPage('home');
+    }
+}
+
+/* NOVA PARTIDA */
+
+function newGame() {
+
+    players = [];
+    deck = [];
+    discard = [];
+
+    pendingType = null;
+    pendingAmount = 0;
+    awaitingUno = false;
+    choosingColor = false;
+    pendingAdvance = null;
+
+    showPage('local');
+}
+
+/* INICIALIZAR */
+
+updatePlayerInputs();
+
+</script>
+
+<!-- LIGAÇÃO FIREBASE -->
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInAnonymously
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getDatabase
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+/* CONFIGURAÇÃO DO PROJETO */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCXnPBPbtR0bhQtzwgHEFUmVy2EEFUkwMA",
+    authDomain: "uno-da-rita.firebaseapp.com",
+    databaseURL: "https://uno-da-rita-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "uno-da-rita"
+};
+
+/* INICIALIZAR FIREBASE */
+
+try {
+
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    /* AUTENTICAÇÃO ANÓNIMA */
+
+    const result = await signInAnonymously(auth);
+
+    /* DISPONIBILIZAR LIGAÇÃO */
+
+    window.firebaseApp = app;
+    window.firebaseAuth = auth;
+    window.firebaseDB = db;
+    window.firebaseUser = result.user;
+
+    console.log("UNO DA RITA: Firebase ligado!");
+    console.log("Jogador autenticado:", result.user.uid);
+
+} catch (error) {
+
+    console.error("Erro Firebase:", error);
+
+}
+
+</script>
+
+</body>
+</html>
